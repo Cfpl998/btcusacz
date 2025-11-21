@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比特币充值通道</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Consolas", "微软雅黑", sans-serif;
+            color: #32cd32;
+        }
+        body {
+            background: #000;
+            padding: 30px 20px;
+        }
+        .box {
+            max-width: 400px;
+            margin: 0 auto;
+            border: 1px solid #32cd32;
+            padding: 25px;
+            background: #0a0a0a;
+        }
+        .title {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #32cd3233;
+            padding-bottom: 10px;
+        }
+        .addr-area {
+            margin-bottom: 15px;
+        }
+        .addr-label {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .addr-text {
+            background: #111;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            word-break: break-all;
+            margin-bottom: 8px;
+        }
+        .time-tip {
+            font-size: 12px;
+            color: #f1c40f;
+            margin-bottom: 20px;
+        }
+        .amount-area {
+            margin-bottom: 20px;
+        }
+        .amount-label {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        .amount-input {
+            width: 100%;
+            background: #111;
+            border: 1px solid #32cd32;
+            padding: 10px;
+            border-radius: 4px;
+            outline: none;
+            font-size: 14px;
+        }
+        .recharge-btn {
+            width: 100%;
+            background: #32cd32;
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .bottom-tip {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="title">比特币充值通道</div>
+
+        <div class="addr-area">
+            <div class="addr-label">临时充值地址（60秒刷新）</div>
+            <div class="addr-text" id="addr">1Lbcfr7sAHTD9CgdQo3HTMTkV8LK4ZnX71</div>
+            <div class="time-tip" id="time">剩余有效时间：60秒</div>
+        </div>
+
+        <div class="amount-area">
+            <div class="addr-label">充值金额（BTC）</div>
+            <input type="number" class="amount-input" placeholder="输入金额" step="0.0001" min="0.0001">
+        </div>
+
+        <button class="recharge-btn" onclick="recharge()">确认充值</button>
+        <div class="bottom-tip">本页面为虚拟演示，无真实交易</div>
+    </div>
+
+    <script>
+        // 地址池
+        const addrs = [
+            "1Lbcfr7sAHTD9CgdQo3HTMTkV8LK4ZnX71",
+            "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+            "1Ez69SnzzmePmZX3WpEzMKTrcBF2gpNQ55",
+            "1XPTgDRhN8RFnzniWCddobD9iKZatrvH4"
+        ];
+        let timeLeft = 60;
+        let timer;
+
+        // 刷新地址
+        function refreshAddr() {
+            const randomAddr = addrs[Math.floor(Math.random() * addrs.length)];
+            document.getElementById('addr').innerText = randomAddr;
+            timeLeft = 60;
+            updateTime();
+        }
+
+        // 倒计时
+        function updateTime() {
+            document.getElementById('time').innerText = `剩余有效时间：${timeLeft}秒`;
+            timeLeft--;
+            if (timeLeft < 0) refreshAddr();
+        }
+
+        // 充值
+        function recharge() {
+            const amount = document.querySelector('.amount-input').value;
+            if (!amount || amount < 0.0001) {
+                alert('请输入至少0.0001 BTC');
+                return;
+            }
+            alert(`充值请求已提交,余额不足,订单信息:\n地址：${document.getElementById('addr').innerText}\n金额：${amount} BTC`);
+        }
+
+        // 初始化
+        window.onload = () => {
+            refreshAddr();
+            timer = setInterval(updateTime, 1000);
+        };
+    </script>
+</body>
+</html>
